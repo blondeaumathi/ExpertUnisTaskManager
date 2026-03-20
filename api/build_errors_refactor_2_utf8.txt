@@ -1,0 +1,15 @@
+﻿  Identification des projets ├á restaurer...
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 pr├®sente une vuln├®rabilit├® de gravit├® moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+  Tous les projets sont ├á jour pour la restauration.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 pr├®sente une vuln├®rabilit├® de gravit├® moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Services\AuthService.cs(15,28): error CS0535: 'AuthService' n'impl├®mente pas le membre d'interface 'IAuthService.GenerateJwtToken(User)' [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+
+├ëCHEC de la build.
+
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 pr├®sente une vuln├®rabilit├® de gravit├® moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 pr├®sente une vuln├®rabilit├® de gravit├® moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Services\AuthService.cs(15,28): error CS0535: 'AuthService' n'impl├®mente pas le membre d'interface 'IAuthService.GenerateJwtToken(User)' [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+    2 Avertissement(s)
+    1 Erreur(s)
+
+Temps ├®coul├® 00:00:00.66

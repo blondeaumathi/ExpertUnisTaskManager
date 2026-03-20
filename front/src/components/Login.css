@@ -1,0 +1,192 @@
+/* ============================================================
+   Login — Les Experts Unis graphic charter
+   Primary: #E9540D  |  Hover: #E04511  |  Black: #000000
+   Font: Open Sans (loaded in index.html)
+   ============================================================ */
+
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── LEFT PANEL ─────────────────────────────────────────── */
+.login-left {
+  flex: 1;
+  background: linear-gradient(150deg, #E9540D 0%, #E04511 60%, #000000 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.login-logo-container-full {
+  background-color: white;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 3rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  animation: float 6s ease-in-out infinite;
+  padding: 1rem;
+}
+
+.login-logo-img-full {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* subtle decorative circles in the background */
+.login-left::before,
+.login-left::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.login-left::before {
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  right: -100px;
+}
+
+.login-left::after {
+  width: 300px;
+  height: 300px;
+  bottom: -80px;
+  left: -80px;
+}
+
+/* ─── RIGHT PANEL ────────────────────────────────────────── */
+.login-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: #f9fafb;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ─── FORM CONTROLS ──────────────────────────────────────── */
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.3px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #E9540D;
+  box-shadow: 0 0 0 3px rgba(233, 84, 13, 0.15);
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+}
+
+/* ─── SUBMIT BUTTON ──────────────────────────────────────── */
+.form-button {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #E9540D, #E04511);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(233, 84, 13, 0.35);
+  letter-spacing: 0.5px;
+}
+
+.form-button:not(:disabled):hover {
+  background: linear-gradient(135deg, #E04511, #c73a0a);
+  box-shadow: 0 6px 18px rgba(233, 84, 13, 0.45);
+  transform: translateY(-1px);
+}
+
+.form-button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.form-button:disabled {
+  background: #9ca3af;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ─── ERROR BOX ──────────────────────────────────────────── */
+.error-box {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #ef4444;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  color: #991b1b;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-left,
+  .login-right {
+    flex: none;
+    width: 100%;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .login-left {
+    min-height: 40vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-left h1 {
+    font-size: 1.75rem;
+  }
+}

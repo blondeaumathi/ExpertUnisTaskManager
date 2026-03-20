@@ -1,0 +1,8 @@
+﻿C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Program.cs(65,44): error CS0104: 'ClientService' est une r├®f├®rence ambigu├½ entre 'ExpertUnis.Models.ClientService' et 'ExpertUnis.Services.ClientService' [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Services\ClientService.cs(345,31): error CS0103: Le nom '_userService' n'existe pas dans le contexte actuel [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+
+├ëCHEC de la build.
+    19 Avertissement(s)
+    2 Erreur(s)
+
+Temps ├®coul├® 00:00:00.72

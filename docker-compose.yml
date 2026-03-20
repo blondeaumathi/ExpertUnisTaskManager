@@ -1,0 +1,159 @@
+version: '3.9'
+
+services:
+  # ─────────────────────────────────────────
+  # SQL SERVER - Authentification & Identity
+  # ─────────────────────────────────────────
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: expert-unis-sqlserver
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "StrongSQLPassword123!@#"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - backend
+    healthcheck:
+      test: [ "CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'StrongSQLPassword123!@#' -Q 'SELECT 1' -No" ]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # ─────────────────────────────────────────
+  # POSTGRESQL - Données Métier
+  # ─────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: expert-unis-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "expertunis"
+      POSTGRES_PASSWORD: "PostgresPassword123!@#"
+      POSTGRES_DB: "expert_unis_business"
+      POSTGRES_INITDB_ARGS: "-E UTF8"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U expertunis -d expert_unis_business" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ─────────────────────────────────────────
+  # PGADMIN - Gestion PostgreSQL
+  # ─────────────────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: expert-unis-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: "admin@expertunis.fr"
+      PGADMIN_DEFAULT_PASSWORD: "admin123"
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ─────────────────────────────────────────
+  # NET 8 API - ExpertUnis
+  # ─────────────────────────────────────────
+  api:
+    build:
+      context: ./api
+      dockerfile_inline: |
+        FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+        WORKDIR /src
+        COPY . .
+        # restore & publish explicit project to avoid test csproj conflict
+        RUN dotnet restore ExpertUnis.csproj && dotnet publish ExpertUnis.csproj -c Release -o /app/publish
+
+        FROM mcr.microsoft.com/dotnet/aspnet:8.0
+        WORKDIR /app
+        RUN adduser --disabled-password --gecos "" appuser && chown -R appuser /app
+        # USER appuser
+        COPY --from=build /app/publish .
+        EXPOSE 8080
+        ENTRYPOINT ["dotnet", "ExpertUnis.dll"]
+    container_name: expert-unis-api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__AuthDbConnection: "Server=sqlserver,1433;Database=ExpertUnisAuth;User Id=sa;Password=StrongSQLPassword123!@#;Encrypt=True;TrustServerCertificate=True;"
+      ConnectionStrings__BusinessDbConnection: "Server=postgres,5432;Database=expert_unis_business;UserId=expertunis;Password=PostgresPassword123!@#;"
+    ports:
+      - "8080:8080"
+    volumes:
+      - api_logs:/app/logs
+    networks:
+      - backend
+      - frontend
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  # ─────────────────────────────────────────
+  # FRONT REACT (Nginx Proxy)
+  # ─────────────────────────────────────────
+  frontend:
+    build:
+      context: ./front
+      args:
+        VITE_API_BASE_URL: "/api"
+      dockerfile_inline: |
+        FROM node:20-alpine AS build
+        WORKDIR /app
+        ARG VITE_API_BASE_URL=/api
+        ENV VITE_API_BASE_URL=$$VITE_API_BASE_URL
+        COPY package*.json ./
+        RUN npm install
+        COPY . .
+        RUN npm run build
+
+        FROM nginx:1.27-alpine
+        COPY --from=build /app/dist /usr/share/nginx/html
+        RUN rm /etc/nginx/conf.d/default.conf && \
+            printf 'server {\n    listen 80;\n    root /usr/share/nginx/html;\n    index index.html;\n    location / {\n        try_files $$uri $$uri/ /index.html;\n    }\n    location /api/ {\n        proxy_pass http://api:8080/api/;\n    }\n}\n' > /etc/nginx/conf.d/app.conf
+        EXPOSE 80
+        CMD ["nginx", "-g", "daemon off;"]
+    container_name: expert-unis-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    networks:
+      - frontend
+
+# ─────────────────────────────────────────
+# VOLUMES & NETWORKS (Une seule fois à la fin)
+# ─────────────────────────────────────────
+volumes:
+  sqlserver_data:
+  postgres_data:
+  pgadmin_data:
+  api_logs:
+
+
+networks:
+  backend:
+  frontend:

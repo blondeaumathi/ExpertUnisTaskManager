@@ -1,0 +1,23 @@
+﻿  Identification des projets ├á restaurer...
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 pr├®sente une vuln├®rabilit├® de gravit├® moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+  Tous les projets sont ├á jour pour la restauration.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 pr├®sente une vuln├®rabilit├® de gravit├® moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(17,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(18,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(19,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(32,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(34,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+
+├ëCHEC de la build.
+
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 pr├®sente une vuln├®rabilit├® de gravit├® moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 pr├®sente une vuln├®rabilit├® de gravit├® moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(17,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(18,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(19,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(32,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Models\UserServiceUser.cs(34,1): error CS1519: Jeton '+' non valide dans la d├®claration de membre de classe, d'enregistrement, de struct ou d'interface [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+    2 Avertissement(s)
+    5 Erreur(s)
+
+Temps ├®coul├® 00:00:00.63

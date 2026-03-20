@@ -1,0 +1,15 @@
+  Identification des projets à restaurer...
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 présente une vulnérabilité de gravité moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+  Tous les projets sont à jour pour la restauration.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 présente une vulnérabilité de gravité moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Program.cs(14,1): error CS8802: Une seule unité de compilation peut avoir des instructions de niveau supérieur. [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+
+ÉCHEC de la build.
+
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 présente une vulnérabilité de gravité moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj : warning NU1902: Le package 'System.IdentityModel.Tokens.Jwt' 7.0.3 présente une vulnérabilité de gravité moyenne connue, https://github.com/advisories/GHSA-59j7-ghrg-fj52.
+C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\Program.cs(14,1): error CS8802: Une seule unité de compilation peut avoir des instructions de niveau supérieur. [C:\Users\mathi\OneDrive - stemarie-lons.fr\Documents\expert-unis\api\ExpertUnis.csproj]
+    2 Avertissement(s)
+    1 Erreur(s)
+
+Temps écoulé 00:00:00.63
